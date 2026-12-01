@@ -117,9 +117,9 @@ http://127.0.0.1:8000/docs
 
 ```json
 {
-  "first_name": "John",
-  "last_name": "Smith",
-  "email": "john.smith@example.com",
+  "first_name": "Sameer",
+  "last_name": "Shaik",
+  "email": "sameer.shaik@gmail.com",
   "department": "IT",
   "salary": 75000,
   "joining_date": "2026-12-01"
@@ -131,9 +131,9 @@ http://127.0.0.1:8000/docs
 ```json
 {
   "id": 1,
-  "first_name": "John",
-  "last_name": "Smith",
-  "email": "john.smith@example.com",
+  "first_name": "Sachin",
+  "last_name": "anise",
+  "email": "sachin.anise@example.com",
   "department": "IT",
   "salary": 75000,
   "joining_date": "2026-12-01"
