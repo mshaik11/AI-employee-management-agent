@@ -133,7 +133,7 @@ http://127.0.0.1:8000/docs
   "id": 1,
   "first_name": "Sachin",
   "last_name": "anise",
-  "email": "sachin.anise@example.com",
+  "email": "sachin.anise@gmail.com",
   "department": "IT",
   "salary": 75000,
   "joining_date": "2026-12-01"
