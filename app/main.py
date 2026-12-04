@@ -3,7 +3,7 @@ from fastapi import FastAPI
 
 from app.database import engine, Base
 from app import models
-from app.routers import employees
+from app.routers import employees, agent
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -17,6 +17,7 @@ app = FastAPI(
 
 # Register employee router
 app.include_router(employees.router)
+app.include_router(agent.router)
 
 
 @app.get("/")
