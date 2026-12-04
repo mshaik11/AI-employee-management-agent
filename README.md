@@ -117,6 +117,7 @@ The project currently passes all 27 automated tests in the development environme
 
 ## Author
 
-Sameer Shaik
+*Sameer Shaik*
+
 *Developed as a practical backend development project using Python, FastAPI, and MySQL.*
 
