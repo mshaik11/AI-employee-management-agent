@@ -6,7 +6,7 @@ The agent identifies employee management operations, extracts relevant informati
 
 ## Project Overview
 
-This project extends an existing Employee Management System with a natural-language agent.
+This project extends an existing Employee Management System with a rule-based natural-language AI agent that identifies employee operations, extracts relevant information, validates requests, and executes database operations through existing CRUD functions.
 
 Instead of manually submitting database operations, users can enter requests such as:
 
@@ -105,9 +105,10 @@ AI-employee-management-Agent/
 │   ├── DELETE_Output.png
 │   └── 27_Test_cases.png
 │
+├── .dockerignore
 ├── Dockerfile
 ├── compose.yaml
-├── requirements.txt
+├── requirements-dev.txt
 ├── README.md
 └── .gitignore
 ```
@@ -218,11 +219,12 @@ Deletes the employee only after explicit confirmation.
 
 ## Safety Features
 
-- Dry-run mode prevents write operations when execution is disabled.
-- Explicit confirmation is required before employee deletion.
-- Pydantic-based request validation.
-- Validation of extracted employee information.
-- Database transaction handling and error management.
+- Dry-run mode allows users to preview operations without modifying database records.
+- Database write operations require explicit execution through the `execute` parameter.
+- Employee deletion requires explicit confirmation through `confirm_delete`.
+- Pydantic-based request validation ensures structured input.
+- Extracted employee information is validated before execution.
+- Database transaction handling and error management help maintain data integrity.
 
 ## Docker Deployment
 
@@ -239,9 +241,9 @@ The application uses Docker Compose to run two services:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/mshaik11/AI-Employee-Management-Agent.git
+git clone https://github.com/mshaik11/AI-employee-management-agent.git
 
-cd AI-Employee-Management-Agent
+cd AI-employee-management-agent
 ```
 
 
