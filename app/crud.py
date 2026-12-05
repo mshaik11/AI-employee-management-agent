@@ -51,7 +51,20 @@ def get_employee(
         raise EmployeeNotFoundError("Employee not found")
 
     return employee
+# 3. GET EMPLOYEE BY EMAIL
 
+def get_employee_by_email(
+    db: Session,
+    email: str
+):
+    employee = db.query(models.Employee).filter(
+        models.Employee.email == email
+    ).first()
+
+    if employee is None:
+        raise EmployeeNotFoundError("Employee not found")
+
+    return employee
 
 # 3. GET ALL EMPLOYEES
 def get_all_employees(db: Session):

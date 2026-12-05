@@ -16,3 +16,15 @@ __pycache__/
 # IDE settings
 .vscode/
 .idea/
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log

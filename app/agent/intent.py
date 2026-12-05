@@ -13,7 +13,15 @@ def extract_employee_id(prompt: str):
 
     return int(match.group(1)) if match else None
 
+def extract_employee_email(prompt: str):
+    """Extract employee email from a natural-language prompt."""
 
+    match = re.search(
+        r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
+        prompt
+    )
+
+    return match.group(0) if match else None
 
 def extract_employee_data(prompt: str):
     """Extract employee details from a CREATE prompt."""
@@ -182,21 +190,30 @@ def identify_intent(user_prompt: str):
         "show", "find", "get", "search",
         "display", "fetch", "details"
     ]):
+        email = extract_employee_email(user_prompt)
+
         return {
             "operation": "READ_ONE",
             "employee_id": extract_employee_id(prompt),
-            "data": {}
+            "data": {"email": email} if email else {}
         }
+
 
     # 4. UPDATE
     if any(word in prompt for word in [
-    "update", "change", "modify", "edit"
-]):
-     return {
-        "operation": "UPDATE",
-        "employee_id": extract_employee_id(prompt),
-        "data": extract_update_data(user_prompt)
-    }
+        "update", "change", "modify", "edit"
+    ]):
+        email = extract_employee_email(user_prompt)
+
+        return {
+            "operation": "UPDATE",
+            "employee_id": extract_employee_id(user_prompt),
+            "data": {
+                **extract_update_data(user_prompt),
+                **({"email": email} if email else {})
+            }
+        }
+
 
     # 5. DELETE
     if any(word in prompt for word in [

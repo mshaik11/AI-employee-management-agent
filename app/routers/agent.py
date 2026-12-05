@@ -13,10 +13,9 @@ router = APIRouter(
 @router.post("/execute")
 def execute_agent(request: schemas.AgentRequest):
 
-       result = execute_prompt(
+    result = execute_prompt(
         user_prompt=request.prompt,
         allow_writes=request.execute,
         confirm_delete=request.confirm_delete
     )
-       return result
- 
+    return result

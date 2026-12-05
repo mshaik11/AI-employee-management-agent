@@ -102,26 +102,54 @@ def execute_prompt(
                 ]
             }
 
-        # READ ONE
+       # READ ONE
         elif operation == "READ_ONE":
-            if employee_id is None:
+            email = data.get("email")
+
+            if employee_id is not None:
+               result = crud.get_employee(db, employee_id)
+
+            elif email:
+                result = crud.get_employee_by_email(db, email)
+
+            else:
                 return {
                     "success": False,
-                    "message": "Employee ID is required."
+                    "message": "Employee ID or email is required.",
+                    "operation": operation
                 }
 
-            result = crud.get_employee(db, employee_id)
 
         # UPDATE
         elif operation == "UPDATE":
-            if employee_id is None:
-                return {
-                    "success": False,
-                    "message": "Employee ID is required."
-                }
+            email = data.get("email")
 
-            employee_data = schemas.EmployeeUpdate(**data)
-            result = crud.update_employee(db, employee_id, employee_data)
+            if employee_id is not None:
+                target_employee = crud.get_employee(db, employee_id)
+
+            elif email:
+                target_employee = crud.get_employee_by_email(db, email)
+
+            else:
+                return {
+                  "success": False,
+                  "message": "Employee ID is required."
+}
+            resolved_employee_id = target_employee.id
+
+            update_data = {
+                key: value
+                for key, value in data.items()
+                if key != "email"
+            }
+
+            employee_data = schemas.EmployeeUpdate(**update_data)
+
+            result = crud.update_employee(
+                db,
+                resolved_employee_id,
+                employee_data
+            )
 
         # DELETE
         elif operation == "DELETE":
